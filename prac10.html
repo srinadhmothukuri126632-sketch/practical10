@@ -1,0 +1,634 @@
+
+Lab #10:Create an interactive product listing card which consists of Product image, Product Name and price and Add to Cart button.
+Html:
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Interactive Product Card</title>
+
+<style>
+
+* {
+
+margin: 0;
+
+padding: 0;
+
+box-sizing: border-box;
+
+}
+
+body {
+
+min-height: 100vh; display: flex;
+justify-content: center; align-items: center;
+ 
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+/* Product Card Container */
+
+.product-card { width: 320px;
+background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(20px);
+border-radius: 24px;
+
+border: 1px solid rgba(255, 255, 255, 0.3);
+
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0,
+0.25);
+
+overflow: hidden;
+
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative;
+}
+
+.product-card:hover {
+
+transform: translateY(-8px) scale(1.02);
+
+box-shadow: 0 35px 60px -12px rgba(0, 0, 0,
+0.35);
+
+}
+
+/* Image Container */
+
+.image-container { position: relative;
+ 
+
+ 
+width: 100%; height: 280px;
+overflow: hidden;
+
+background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+
+}
+
+.product-image { width: 100%;
+height: 100%;
+ 
+font-size: 14px; font-weight: 600; color: #667eea; opacity: 0;
+transition: all 0.3s ease; cursor: pointer;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+}
+ 
+
+
+
+
+1);
+ 
+
+object-fit: cover;
+
+transition: transform 0.6s cubic-bezier(0.4, 0, 0.2,
+
+
+}
+ 
+.product-card:hover .quick-view { opacity: 1;
+transform: translate(-50%, -50%) scale(1);
+
+}
+ 
+
+ 
+.product-card:hover .product-image { transform: scale(1.1);
+}
+
+/* Quick View Overlay */
+
+.quick-view {
+
+position: absolute; top: 50%;
+left: 50%;
+
+transform: translate(-50%, -50%) scale(0); background: rgba(255, 255, 255, 0.95);
+padding: 12px 24px; border-radius: 30px;
+ 
+/* Wishlist Button */
+
+.wishlist-btn {
+
+position: absolute; top: 16px;
+right: 16px; width: 40px; height: 40px;
+background: rgba(255, 255, 255, 0.9); border: none;
+border-radius: 50%; cursor: pointer; display: flex;
+ 
+
+ 
+align-items: center; justify-content: center; transition: all 0.3s ease;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+z-index: 10;
+
+}
+
+
+
+.wishlist-btn:hover { background: #ff4757; transform: scale(1.1);
+}
+
+.wishlist-btn:hover svg { stroke: white;
+fill: white;
+
+}
+
+.wishlist-btn svg { width: 20px;
+height: 20px;
+
+stroke: #ff4757; stroke-width: 2; fill: none;
+transition: all 0.3s ease;
+
+}
+ 
+fill: #ff4757;
+
+stroke: #ff4757;
+
+}
+
+/* Badge */
+
+.badge {
+
+position: absolute; top: 16px;
+left: 16px;
+
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+color: white;
+
+padding: 6px 12px; border-radius: 20px; font-size: 12px;
+font-weight: 700;
+
+text-transform: uppercase; letter-spacing: 0.5px;
+box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+
+}
+
+/* Content Section */
+
+.content {
+
+padding: 24px;
+
+background: rgba(255, 255, 255, 0.4);
+
+}
+ 
+.wishlist-btn.active svg {
+ 
+
+ 
+.category {
+
+font-size: 12px; color: #667eea;
+font-weight: 600;
+
+text-transform: uppercase; letter-spacing: 1px;
+margin-bottom: 8px;
+
+}
+
+.product-name { font-size: 20px;
+font-weight: 700; color: #2d3748;
+margin-bottom: 12px; line-height: 1.3;
+}
+
+.rating { display: flex;
+align-items: center; gap: 8px;
+margin-bottom: 16px;
+
+}
+
+.stars {
+
+display: flex; gap: 2px;
+ 
+}
+
+.stars svg {
+
+width: 16px; height: 16px; fill: #fbbf24;
+}
+
+.rating-text {
+
+font-size: 14px; color: #718096;
+}
+
+/* Price Section */
+
+.price-section { display: flex;
+align-items: center;
+
+justify-content: space-between; margin-bottom: 20px;
+}
+
+.price { display: flex;
+align-items: baseline; gap: 8px;
+}
+
+.current-price { font-size: 28px;
+ 
+
+ 
+font-weight: 800; color: #2d3748;
+}
+
+.original-price { font-size: 16px; color: #a0aec0;
+text-decoration: line-through;
+
+}
+
+.discount {
+
+background: #48bb78; color: white;
+padding: 4px 8px;
+
+border-radius: 12px; font-size: 12px;
+ 
+border-radius: 16px; font-size: 16px;
+font-weight: 700; cursor: pointer; display: flex;
+align-items: center; justify-content: center; gap: 10px;
+transition: all 0.3s ease; position: relative;
+overflow: hidden;
+
+}
+
+.add-to-cart:hover {
+
+transform: translateY(-2px);
+ 
+font-weight: 700;
+
+}
+ 
+
+0.4);
+
+}
+ 
+box-shadow: 0 10px 25px rgba(102, 126, 234,
+ 
+/* Add to Cart Button */
+
+.add-to-cart {
+
+width: 100%; padding: 16px;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+color: white; border: none;
+ 
+
+.add-to-cart:active {
+
+transform: translateY(0);
+
+}
+
+.add-to-cart svg { width: 20px;
+height: 20px;
+
+transition: transform 0.3s ease;
+ 
+
+ 
+}
+
+.add-to-cart:hover svg {
+
+transform: translateX(4px);
+
+}
+
+/* Loading State */
+
+.add-to-cart.loading {
+
+pointer-events: none;
+
+}
+
+.add-to-cart.loading .btn-text { opacity: 0;
+}
+
+.add-to-cart.loading::after { content: '';
+position: absolute; width: 20px;
+height: 20px;
+
+border: 2px solid transparent; border-top-color: white;
+border-radius: 50%;
+
+animation: spin 0.8s linear infinite;
+
+}
+
+@keyframes spin {
+
+to { transform: rotate(360deg); }
+
+}
+ 
+/* Success State */
+
+.add-to-cart.success { background: #48bb78;
+}
+
+.add-to-cart.success svg { stroke-dasharray: 20;
+stroke-dashoffset: 20;
+
+animation: checkmark 0.3s ease forwards;
+
+}
+
+@keyframes checkmark { to { stroke-dashoffset: 0; }
+}
+
+/* Cart Counter Animation */ @keyframes cartBounce {
+0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); }
+}
+
+.cart-bounce {
+
+animation: cartBounce 0.3s ease;
+
+}
+
+/* Quantity Selector (appears after adding) */
+
+.quantity-control { display: none;
+align-items: center;
+ 
+
+ 
+justify-content: space-between; margin-top: 12px;
+padding-top: 12px;
+
+border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+}
+
+.quantity-control.show { display: flex;
+animation: slideDown 0.3s ease;
+
+}
+
+@keyframes slideDown { from {
+opacity: 0;
+
+transform: translateY(-10px);
+
+}
+
+to {
+
+opacity: 1;
+
+transform: translateY(0);
+
+}
+
+}
+
+.qty-btn {
+
+width: 32px; height: 32px;
+border: 2px solid #e2e8f0; background: white;
+ 
+border-radius: 8px; cursor: pointer; display: flex;
+align-items: center; justify-content: center; font-weight: 700;
+color: #2d3748;
+
+transition: all 0.2s ease;
+
+}
+
+.qty-btn:hover {
+
+border-color: #667eea; color: #667eea;
+}
+
+.qty-display {
+
+font-weight: 700; color: #2d3748; min-width: 40px; text-align: center;
+}
+
+.remove-btn {
+
+font-size: 12px; color: #e53e3e; cursor: pointer;
+text-decoration: underline;
+ 
+
+ 
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="product-card">
+
+<!-- Image Section -->
+
+<div class="image-container">
+
+<img
+src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60"
+
+alt="Nike Air Red"
+
+class="product-image">
+
+<span class="badge">New</span>
+
+<button class="wishlist-btn" onclick="toggleWishlist(this)">
+
+<svg viewBox="0 0 24 24">
+
+<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78
+0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06
+1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0
+0-7.78z"></path>
+
+</svg>
+
+</button>
+
+<div class="quick-view">Quick View</div>
+
+</div>
+
+<!-- Content Section -->
+
+<div class="content">
+
+<div class="category">Footwear</div>
+ 
+<h2 class="product-name">Nike Air Max Red Edition</h2>
+
+<div class="rating">
+
+<div class="stars">
+
+<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18
+3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+
+<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18
+3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+
+<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18
+3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+
+<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18
+3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+
+<svg viewBox="0 0 24 24" style="fill:
+#e2e8f0;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2
+9.27l6.91-1.01L12 2z"/></svg>
+
+</div>
+
+<span class="rating-text">(4.5) 128 reviews</span>
+
+</div>
+
+<div class="price-section">
+
+<div class="price">
+
+<span class="current-price">$189</span>
+
+<span class="original-price">$249</span>
+
+</div>
+
+<span class="discount">-24%</span>
+ 
+
+ 
+</div>
+
+<button class="add-to-cart" onclick="addToCart(this)">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+<path d="M9 2L6 9H3L5 20H19L21 9H18L15
+2H9Z"/>
+
+<path d="M9 9V2M15 9V2"/>
+
+</svg>
+
+<span class="btn-text">Add to Cart</span>
+
+</button>
+
+<div class="quantity-control">
+
+<span>Quantity:</span>
+
+<div style="display: flex; align-items: center; gap: 8px;">
+
+<button class="qty-btn"
+onclick="updateQuantity(-1)">−</button>
+
+<span class="qty-display" id="qty">1</span>
+
+<button class="qty-btn"
+onclick="updateQuantity(1)">+</button>
+
+</div>
+
+<span class="remove-btn"
+onclick="removeFromCart()">Remove</span>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+ 
+let quantity = 1;
+
+let isInCart = false;
+function toggleWishlist(btn) { btn.classList.toggle('active');
+btn.style.transform = 'scale(1.2)'; setTimeout(() => {
+btn.style.transform = 'scale(1)';
+
+}, 200);
+
+}
+
+function addToCart(btn) { if (isInCart) return;
+const btnText = btn.querySelector('.btn-text'); const originalText = btnText.textContent;
+btn.classList.add('loading'); setTimeout(() => {
+btn.classList.remove('loading'); btn.classList.add('success');
+btnText.textContent = 'Added!'
+
+btn.querySelector('svg').innerHTML = '<path d="M20 6L9 17l-5-5" stroke-linecap="round"
+stroke-linejoin="round"/>'
+document.querySelector('.quantity-control').classList.a dd('show');
+isInCart = true
+setTimeout(() => {
+btn.classList.remove('success'); btnText.textContent = 'In Cart';
+}, 2000);
+}, 800);
+}
+function updateQuantity(change) { quantity += change;
+if (quantity < 1) quantity = 1;
+if (quantity > 10) quantity = 10;
+const qtyDisplay =
+document.getElementById('qty'); qtyDisplay.textContent = quantity;
+qtyDisplay.classList.add('cart-bounce');
+setTimeout(() => {
+qtyDisplay.classList.remove('cart-bounce');
+}, 300);
+}
+function removeFromCart() { const btn =
+document.querySelector('.add-to-cart');
+const btnText = btn.querySelector('.btn-text');
+const qtyControls =
+document.querySelector('.quantity-control');
+qtyControls.classList.remove('show'); btnText.textContent = 'Add to Cart';
+btn.querySelector('svg').innerHTML = `
+<path d="M9 2L6 9H3L5 20H19L21 9H18L15 2H9Z"/>
+<path d="M9 9V2M15 9V2"/>
+`;
+quantity = 1;
+document.getElementById('qty').textContent = quantity;
+isInCart = false;
+}
+document.querySelector('.product-card').addEventListe ner('mousemove', (e) => {
+const card = e.currentTarget;
+const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+const centerX = rect.width / 2; const centerY = rect.height / 2;
+const rotateX = (y - centerY) / 20; const rotateY = (centerX - x) / 20;
+card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)
+translateY(-8px) scale(1.02)`;
+});
+document.querySelector('.product-card').addEventListe ner('mouseleave', (e) => {
+e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+});
+</script>
+</body>
+</html
